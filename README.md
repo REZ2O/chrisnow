@@ -123,4 +123,9 @@ This project is a from-scratch Rust/Tauri reimplementation of **Frostline** — 
 本项目是对 **Frostline** 的 Rust/Tauri 重写。原版由 **Yorben Vander Sleyen** 创作并以 MIT 许可发布：雪檐的休止角松弛、铲雪车状态机、粒子参数与雪花图集都参考自它。感谢原作者做出这么可爱的东西。
 
 - Original / 原版: <https://yorben.me/frostline/> · <https://github.com/Yvsleyen00941/Frostline>
-- License / 许可: MIT (original Frostline is MIT; see `doc/Frostline/LICENSE`)
+- Original license / 原版许可: MIT (see `doc/Frostline/LICENSE`)
+
+## License / 许可证
+
+This project is licensed under the MIT License. See [`LICENSE`](LICENSE).
+本项目采用 MIT 许可证，详见 [`LICENSE`](LICENSE)。
