@@ -1,0 +1,24 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Chubby Christmas tree with a snowflake topper</title>
+
+  <path d="M113 181H143V205C143 211 138 216 132 216H124C118 216 113 211 113 205V181Z" fill="#8B5E3C" stroke="#5E3D26" stroke-width="6" stroke-linejoin="round" />
+
+  <g transform="translate(128 60)" stroke="#5B9BD5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -20V20M-17.3 -10L17.3 10M-17.3 10L17.3 -10" />
+    <path d="M-6 -14L0 -10L6 -14M-6 14L0 10L6 14M-18 -4L-10 -5L-12 -12M18 4L10 5L12 12M-18 4L-10 5L-12 12M18 -4L10 -5L12 -12" stroke-width="3.5" />
+    <circle cx="0" cy="0" r="3" fill="#5B9BD5" stroke="none" />
+  </g>
+
+  <g stroke="#155C3A" stroke-width="6" stroke-linejoin="round">
+    <path d="M128 124C91 124 61 143 61 167C61 175 68 182 76 182H180C188 182 195 175 195 167C195 143 165 124 128 124Z" fill="#238253" />
+    <path d="M128 92C99 92 76 109 76 130C76 137 82 143 89 143H167C174 143 180 137 180 130C180 109 157 92 128 92Z" fill="#2C9A62" />
+    <path d="M128 62C106 62 88 75 88 91C88 97 93 102 99 102H157C163 102 168 97 168 91C168 75 150 62 128 62Z" fill="#46B873" />
+  </g>
+
+  <circle cx="128" cy="82" r="7" fill="#F2C14E" stroke="#B7791F" stroke-width="2" />
+  <circle cx="98" cy="120" r="7" fill="#C9413A" stroke="#7E2A25" stroke-width="2" />
+  <circle cx="158" cy="120" r="7" fill="#F2C14E" stroke="#B7791F" stroke-width="2" />
+  <circle cx="80" cy="158" r="8" fill="#F2C14E" stroke="#B7791F" stroke-width="2" />
+  <circle cx="128" cy="166" r="8" fill="#C9413A" stroke="#7E2A25" stroke-width="2" />
+  <circle cx="176" cy="158" r="8" fill="#F2C14E" stroke="#B7791F" stroke-width="2" />
+</svg>

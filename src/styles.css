@@ -1,0 +1,232 @@
+:root {
+  /* Warm cream paper with Christmas berry + holly accents. */
+  --paper: #f7ecd7;
+  --paper-deep: #f1e0c4;
+  --card: #fffaf0;
+  --card-edge: #e4d2b3;
+  --ink: #44322a;
+  --ink-soft: #7d6853;
+  --ink-faint: #a08d77;
+  --berry: #b8372f;
+  --berry-deep: #8e2620;
+  --holly: #2f6b46;
+  --holly-soft: #4d8a63;
+  --gold: #cf9a37;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, "Microsoft YaHei UI",
+    "Microsoft JhengHei UI", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(184, 55, 47, 0.45);
+  outline-offset: 2px;
+}
+
+/* A normal decorated window: the page is one solid panel. */
+.shell {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 48% at 8% -6%, rgba(184, 55, 47, 0.11), transparent 62%),
+    radial-gradient(110% 46% at 104% 6%, rgba(47, 107, 70, 0.13), transparent 60%),
+    linear-gradient(180deg, #fbf3e2 0%, var(--paper) 44%, var(--paper-deep) 100%);
+  border-top: 3px solid var(--berry);
+}
+
+.scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 106, 70, 0.28) transparent;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(140, 106, 70, 0.24);
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 106, 70, 0.38);
+}
+
+/* Slider: berry fill, cream knob with a holly ring. */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--berry) 0%,
+    var(--berry) var(--fill, 0%),
+    rgba(140, 106, 70, 0.2) var(--fill, 0%),
+    rgba(140, 106, 70, 0.2) 100%
+  );
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 3px var(--holly),
+    0 1px 3px rgba(93, 63, 40, 0.28);
+}
+
+.slider:active::-webkit-slider-thumb {
+  box-shadow:
+    inset 0 0 0 3px var(--holly),
+    0 0 0 4px rgba(47, 107, 70, 0.18);
+}
+
+/* Switch: holly green when on, warm sand when off. */
+.switch {
+  display: flex;
+  width: 38px;
+  height: 22px;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(140, 106, 70, 0.28);
+  transition: background 160ms ease;
+}
+
+.switch-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fffdf6;
+  box-shadow: 0 1px 2px rgba(93, 63, 40, 0.28);
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.switch-on {
+  background: var(--holly);
+}
+
+.switch-on .switch-knob {
+  transform: translateX(16px);
+  background: #fffaf0;
+}
+
+/* Hero card: berry red with a warm glow, like a Christmas card. */
+.hero {
+  background: linear-gradient(150deg, #c04439 0%, var(--berry) 52%, #9a2b23 100%);
+  border-color: rgba(255, 232, 200, 0.28);
+  box-shadow: 0 2px 10px rgba(142, 38, 32, 0.18);
+}
+
+.hero:hover {
+  background: linear-gradient(150deg, #c94d41 0%, #bd3c33 52%, #a33026 100%);
+  border-color: rgba(255, 236, 205, 0.42);
+}
+
+.hero:active {
+  transform: translateY(1px);
+}
+
+.hero-busy {
+  opacity: 0.82;
+}
+
+.tab-pill {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 0;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.tab-pill:hover {
+  color: var(--ink);
+}
+
+.tab-pill-on {
+  background: var(--card);
+  color: var(--berry);
+  box-shadow: 0 1px 3px rgba(120, 88, 56, 0.14);
+}
+
+.tab-enter {
+  animation: rise 180ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

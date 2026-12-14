@@ -1,0 +1,27 @@
+[2026-12-14T02:49:14Z WARN  wgpu_hal::vulkan::instance] GENERAL [Loader Message (0x0)]
+    	windows_read_data_files_in_registry: Registry lookup failed to get layer manifest files.
+[2026-12-14T02:49:14Z WARN  wgpu_hal::vulkan::instance] 	objects: (type: INSTANCE, hndl: 0x22014ea7020, name: ?)
+[2026-12-14T02:49:14Z WARN  wgpu_hal::vulkan::instance] GENERAL [Loader Message (0x0)]
+    	Removing layer VK_LAYER_OBS_HOOK (C:\ProgramData\obs-studio-hook\obs-vulkan32.json) because it is a duplicate of VK_LAYER_OBS_HOOK (C:\ProgramData\obs-studio-hook\obs-vulkan64.json)
+[2026-12-14T02:49:14Z WARN  wgpu_hal::vulkan::instance] 	objects: (type: INSTANCE, hndl: 0x22014ea7020, name: ?)
+[2026-12-14T02:49:15Z INFO  chrisnow_lib::overlay::renderer] adapter: AdapterInfo { name: "NVIDIA GeForce RTX 5060 Ti", vendor: 4318, device: 11524, device_type: DiscreteGpu, device_pci_bus_id: "0000:02:00.0", driver: "NVIDIA", driver_info: "616.56", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+spike: Vulkan / DiscreteGpu
+spike: surface 2560x1440 format Bgra8UnormSrgb
+spike[gpu]: free 13998 deposit_count 0 spawn 0 inst [10,17,0] plan [0,1,1] acc [0.00,0.17,0.00] | k0 (1678,-35) | k1 (1400,-38) | k1 (312,-19)
+spike: 43 fps, flakes 1148, drifts 0.0 dip, plows 0, windows 11, deposits 0
+spike[gpu]: free 13998 deposit_count 0 spawn 0 inst [34,59,0] plan [0,1,1] acc [0.65,0.54,0.00] | k0 (1684,4) | k1 (1200,15) | k1 (-384,26)
+spike: 41 fps, flakes 1869, drifts 0.0 dip, plows 0, windows 11, deposits 0
+spike[gpu]: free 13997 deposit_count 0 spawn 0 inst [69,119,0] plan [0,1,2] acc [0.41,0.34,0.00] | k1 (-342,15) | k0 (199,-4) | k1 (1486,18)
+spike: 41 fps, flakes 2331, drifts 0.0 dip, plows 0, windows 10, deposits 0
+spike[gpu]: free 13997 deposit_count 0 spawn 0 inst [109,188,0] plan [0,1,2] acc [0.88,0.00,0.00] | k1 (221,26) | k0 (1357,10) | k1 (648,30)
+spike: 40 fps, flakes 2618, drifts 0.0 dip, plows 0, windows 10, deposits 1
+spike[gpu]: free 13997 deposit_count 0 spawn 0 inst [154,257,0] plan [0,1,2] acc [0.17,0.23,0.00] | k1 (664,33) | k1 (299,19) | k0 (1059,-8)
+spike: 41 fps, flakes 2800, drifts 0.0 dip, plows 0, windows 10, deposits 8
+spike[gpu]: free 13997 deposit_count 0 spawn 0 inst [200,320,0] plan [0,1,2] acc [0.76,0.41,0.05] | k1 (-277,-7) | k1 (2371,-20) | k1 (1479,-20)
+spike: 40 fps, flakes 2916, drifts 0.0 dip, plows 0, windows 10, deposits 25
+spike[gpu]: free 13998 deposit_count 2 spawn 0 inst [249,375,0] plan [0,1,1] acc [0.31,0.93,0.22] | k1 (605,-6) | k1 (-357,13) | k0 (-337,1)
+spike: 41 fps, flakes 2824, drifts 0.0 dip, plows 0, windows 10, deposits 51
+spike[gpu]: free 13999 deposit_count 0 spawn 0 inst [284,408,0] plan [0,0,1] acc [0.92,0.17,0.22] | k1 (630,90) | k1 (-337,81) | k0 (-325,30)
+spike: 42 fps, flakes 1756, drifts 0.0 dip, plows 0, windows 10, deposits 82
+spike: done
+spike: done
