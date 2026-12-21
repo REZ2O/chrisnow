@@ -1,6 +1,6 @@
 [package]
 name = "chrisnow"
-version = "0.1.0"
+version = "0.1.1"
 description = "Snow piles up on your windows. A little red plow comes to clear it."
 authors = ["chrisnow"]
 edition = "2024"

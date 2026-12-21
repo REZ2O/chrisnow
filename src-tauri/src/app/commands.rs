@@ -6,7 +6,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::Serialize;
 use serde_json::Value;
-use tauri::{AppHandle, Emitter, Manager, State};
+use tauri::{AppHandle, Emitter, Manager, State, WebviewWindow, WebviewWindowBuilder, WindowEvent};
 
 use super::lang::Lang;
 use super::settings::{Settings, PLOW_INTERVALS};
@@ -19,6 +19,9 @@ pub struct AppCtx {
     pub store: Mutex<Store>,
     pub system_lang: Lang,
     pub quitting: AtomicBool,
+    /// Guards against two tray/single-instance events rebuilding the same
+    /// window before the first builder has finished.
+    pub panel_building: Arc<AtomicBool>,
 }
 
 impl AppCtx {
@@ -28,6 +31,7 @@ impl AppCtx {
             store: Mutex::new(store),
             system_lang,
             quitting: AtomicBool::new(false),
+            panel_building: Arc::new(AtomicBool::new(false)),
         }
     }
 
@@ -88,36 +92,127 @@ pub fn emit_state(app: &AppHandle, shared: &Shared) {
     }
 }
 
-fn panel(app: &AppHandle) -> Option<tauri::WebviewWindow> {
+fn panel(app: &AppHandle) -> Option<WebviewWindow> {
     app.get_webview_window("main")
 }
 
-pub fn show_panel(app: &AppHandle) {
-    if let Some(win) = panel(app) {
-        let _ = win.unminimize();
-        let _ = win.show();
-        let _ = win.set_focus();
-        // The panel may have been hidden while settings or the snooze timer
-        // moved on, so hand it the current state instead of letting it guess.
-        if let Some(ctx) = app.try_state::<AppCtx>() {
-            emit_state(app, &ctx.shared);
+/// Rebind close-to-tray behavior to a panel window instance.
+fn bind_panel_events(app: &AppHandle, win: &WebviewWindow) {
+    let app = app.clone();
+    win.on_window_event(move |event| {
+        if let WindowEvent::CloseRequested { api, .. } = event {
+            api.prevent_close();
+            hide_panel_window(&app);
         }
+    });
+}
+
+/// Bind events for the window created from `tauri.conf.json` at startup.
+pub fn init_panel(app: &AppHandle) {
+    if let Some(win) = panel(app) {
+        bind_panel_events(app, &win);
+    }
+}
+
+/// Rebuild the panel from its static config. This must run off the UI/event
+/// thread: WebView2 deadlocks when a window is created from a sync handler.
+fn build_panel_window(app: &AppHandle) -> Result<WebviewWindow, String> {
+    let config = app
+        .config()
+        .app
+        .windows
+        .iter()
+        .find(|w| w.label == "main")
+        .cloned()
+        .ok_or_else(|| "main window config not found".to_string())?;
+
+    let win = WebviewWindowBuilder::from_config(app, &config)
+        .map_err(|err| err.to_string())?
+        .build()
+        .map_err(|err| err.to_string())?;
+    bind_panel_events(app, &win);
+    Ok(win)
+}
+
+fn spawn_panel_build(app: &AppHandle, building: Option<Arc<AtomicBool>>) {
+    let handle = app.clone();
+    let thread_building = building.clone();
+    let spawned = std::thread::Builder::new()
+        .name("panel-build".into())
+        .spawn(move || {
+            let result = build_panel_window(&handle);
+            if let Some(flag) = thread_building {
+                flag.store(false, Ordering::Release);
+            }
+            match result {
+                Ok(_) => show_panel(&handle),
+                Err(err) => log::warn!("failed to rebuild panel window: {err}"),
+            }
+        });
+    if let Err(err) = spawned {
+        if let Some(flag) = building {
+            flag.store(false, Ordering::Release);
+        }
+        log::warn!("failed to spawn panel builder: {err}");
+    }
+}
+
+pub fn show_panel(app: &AppHandle) {
+    let Some(win) = panel(app) else {
+        let building = app
+            .try_state::<AppCtx>()
+            .map(|ctx| ctx.panel_building.clone());
+        if let Some(flag) = &building {
+            if flag
+                .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+                .is_err()
+            {
+                return;
+            }
+        }
+        spawn_panel_build(app, building);
+        return;
+    };
+
+    let _ = win.unminimize();
+    let _ = win.show();
+    let _ = win.set_focus();
+    // The panel may have been destroyed while settings or the snooze timer
+    // moved on, so hand it the current state instead of letting it guess.
+    if let Some(ctx) = app.try_state::<AppCtx>() {
+        emit_state(app, &ctx.shared);
     }
 }
 
 pub fn hide_panel_window(app: &AppHandle) {
+    let Some(win) = panel(app) else { return };
+    if let Some(ctx) = app.try_state::<AppCtx>() {
+        persist_runtime(&ctx);
+    }
+    let _ = win.destroy();
+}
+
+/// Native minimise should also release the panel Webview: a tray-resident app
+/// has no reason to keep a hidden page rendered. The one-second tick is close
+/// enough for this transition.
+pub fn destroy_minimized_panel(app: &AppHandle) {
     if let Some(win) = panel(app) {
-        let _ = win.hide();
+        if win.is_minimized().unwrap_or(false) {
+            hide_panel_window(app);
+        }
     }
 }
 
 pub fn toggle_panel(app: &AppHandle) {
-    let Some(win) = panel(app) else { return };
+    let Some(win) = panel(app) else {
+        show_panel(app);
+        return;
+    };
     let visible = win.is_visible().unwrap_or(false);
     let minimized = win.is_minimized().unwrap_or(false);
     // Tray click: bring the window back unless it is already in front.
     if visible && !minimized && win.is_focused().unwrap_or(false) {
-        let _ = win.hide();
+        hide_panel_window(app);
     } else {
         show_panel(app);
     }

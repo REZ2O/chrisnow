@@ -4,7 +4,7 @@ pub mod platform;
 
 use std::time::Duration;
 
-use tauri::{Manager, WindowEvent};
+use tauri::Manager;
 
 pub fn run() {
     platform::init_process_dpi();
@@ -52,19 +52,11 @@ pub fn run() {
             let ctx = app::commands::AppCtx::new(shared.clone(), store, system_lang);
             app.manage(ctx);
 
-            // Panel window behaviour: a plain window with a title bar, so it
-            // keeps a taskbar entry and the user can minimise it. Closing it
-            // hides the panel instead of tearing the app down.
-            if let Some(window) = app.get_webview_window("main") {
-                shared.with_runtime(|rt| rt.material = false);
-                let win = window.clone();
-                window.on_window_event(move |event| {
-                    if let WindowEvent::CloseRequested { api, .. } = event {
-                        api.prevent_close();
-                        let _ = win.hide();
-                    }
-                });
-            }
+            // Panel window behaviour: closing it destroys the Webview so a
+            // tray-resident app does not keep a hidden page alive. The tray
+            // rebuilds the panel from `tauri.conf.json` on demand.
+            shared.with_runtime(|rt| rt.material = false);
+            app::commands::init_panel(app.handle());
 
             // Tray.
             {
@@ -89,6 +81,7 @@ pub fn run() {
                             break;
                         }
                         app::commands::tick(&tick_handle, &ctx);
+                        app::commands::destroy_minimized_panel(&tick_handle);
                     })
                     .ok();
             }
@@ -110,6 +103,20 @@ pub fn run() {
         });
 
     builder
-        .run(tauri::generate_context!())
-        .expect("error while running chrisnow");
+        .build(tauri::generate_context!())
+        .expect("error while building chrisnow")
+        .run(|app_handle, event| {
+            // Destroying the panel Webview removes the last Tauri window, which
+            // normally makes Tauri exit. A tray-resident app must keep running
+            // (tray + snow overlay), so only the explicit quit path may exit.
+            if let tauri::RunEvent::ExitRequested { api, .. } = event {
+                let quitting = app_handle
+                    .try_state::<app::commands::AppCtx>()
+                    .map(|ctx| ctx.quitting.load(std::sync::atomic::Ordering::Relaxed))
+                    .unwrap_or(false);
+                if !quitting {
+                    api.prevent_exit();
+                }
+            }
+        });
 }
